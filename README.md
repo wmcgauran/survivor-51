@@ -31,6 +31,8 @@ all derived, so they can't drift from the points log.
   given an idol (Rob kept his +5 and gave his idol to Carter, who earned nothing for it).
   Kristin kept her +5 for the Tethered Idol when she was voted out in episode 8: its rules
   meant she couldn't play it for herself, so it wasn't an idol she could have saved herself with.
+  Carter was voted out in episode 10 holding the idol Rob gave him: no −5, since he never
+  scored for it.
 - "Beware" advantages count as a disadvantage (−5) if the holder is voted out before activation.
 - Points Log shows only points actually assigned.
 - Jury +10 is awarded up front: when the first juror is voted out (Brady, episode 7), they and
