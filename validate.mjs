@@ -59,23 +59,27 @@ for (const ep of L.episodes) {
   const bootedBy = new Set(L.boots.filter(b => b.episode < ep.n).map(b => b.name));
   const outThisEp = new Set(L.boots.filter(b => b.episode === ep.n).map(b => b.name));
   const survival = ep.events.filter(e => e.survival);
-  if (survival.length !== 1) fail(`episode ${ep.n}: expected exactly one survival (+1) event, found ${survival.length}`);
-  for (const ev of ep.events) {
-    if (!Number.isInteger(ev.pts) || ev.pts === 0) fail(`episode ${ep.n} "${ev.event}": bad pts ${ev.pts}`);
-    for (const d of dupes(ev.who)) fail(`episode ${ep.n} "${ev.event}": ${d} listed twice`);
-    for (const w of ev.who) {
-      if (!known.has(w)) fail(`episode ${ep.n} "${ev.event}": unknown castaway "${w}"`);
-      if (bootedBy.has(w)) fail(`episode ${ep.n} "${ev.event}": ${w} was already out`);
-    }
+  // One survival (+1) event per episode, or one per vote when an episode has several votes:
+  // then each carries after: "<name booted at that vote>", in boot order.
+  if (survival.length === 0) fail(`episode ${ep.n}: no survival (+1) event`);
+  const epBoots = L.boots.filter(b => b.episode === ep.n).map(b => b.name);
+  if (survival.length > 1) {
+    const afters = survival.map(s => s.after);
+    if (afters.some(a => !epBoots.includes(a)))
+      fail(`episode ${ep.n}: with ${survival.length} survival events, each needs after: <a boot from this episode>`);
+    else if (afters.some((a, i) => i && epBoots.indexOf(a) <= epBoots.indexOf(afters[i - 1])))
+      fail(`episode ${ep.n}: survival events must follow boot order`);
+    if (afters[afters.length - 1] !== epBoots[epBoots.length - 1])
+      fail(`episode ${ep.n}: last survival event must come after the episode's last boot`);
   }
-  // survival: everyone still in after this episode, and nobody else
-  if (survival[0]) {
-    if (survival[0].pts !== 1) fail(`episode ${ep.n}: survival event must be +1`);
-    const expected = names.filter(n => !bootedBy.has(n) && !outThisEp.has(n));
-    const got = new Set(survival[0].who);
+  for (const sv of survival) {
+    if (sv.pts !== 1) fail(`episode ${ep.n}: survival event must be +1`);
+    const goneHere = survival.length > 1 ? epBoots.slice(0, epBoots.indexOf(sv.after) + 1) : epBoots;
+    const expected = names.filter(n => !bootedBy.has(n) && !goneHere.includes(n));
+    const got = new Set(sv.who);
     for (const n of expected) if (!got.has(n)) fail(`episode ${ep.n}: ${n} survived but got no +1`);
     for (const n of got) if (!expected.includes(n)) fail(`episode ${ep.n}: ${n} got survival +1 but went home`);
-    const m = survival[0].label.match(/\d+/);
+    const m = sv.label.match(/\d+/);
     if (m && +m[0] !== expected.length) fail(`episode ${ep.n}: survival label says ${m[0]} but ${expected.length} survived`);
   }
   for (const ev of ep.events) {

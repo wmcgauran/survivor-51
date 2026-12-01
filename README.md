@@ -20,12 +20,15 @@ all derived, so they can't drift from the points log.
    `tribes` at swaps/merge, and bump `updatedThrough`.
 3. `node validate.mjs` → must PASS. It checks 21 castaways, 20 unique picks in snake order, 5 per
    manager, valid tribes, boots consistent with tribes, no points for people already out, and
-   survival +1 given to exactly the survivors.
+   survival +1 given to exactly the survivors (per vote when an episode has two).
 4. Commit and push `main`. GitHub Pages redeploys automatically.
 
 ## Standing rulings
 - Boot-order points start at 0 for the first boot (+1 per week survived).
 - Castaways on Exile Island still earn the weekly +1.
+- Two separate Tribal Councils in one episode that the same people attend (episode 10): +1 for
+  each vote survived, as one survival event per vote (`after:` the person that vote sent home).
+  Split tribals where each person attends only one (episodes 5 and 8) still pay a single +1.
 - An active idol in your pocket when you're voted out: the +5 for finding it is removed.
   Leaving any other way (medevac, quit) doesn't trigger this, and nobody scores for being
   given an idol (Rob kept his +5 and gave his idol to Carter, who earned nothing for it).
