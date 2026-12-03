@@ -301,7 +301,7 @@ window.LEAGUE = {
       n: 11,
       events: [
         { label: "Sharonda Cox", who: ["Sharonda Cox"],
-          event: "Obtained an advantage on a journey", pts: 5 },
+          event: "Obtained the Safety Without Choice advantage on a journey", pts: 5 },
         { label: 'Sharonda Cox · Angelica "Jelly" Loblack · Devin Way', pts: 5,
           who: ["Sharonda Cox", 'Angelica "Jelly" Loblack', "Devin Way"],
           event: "Won joint individual immunity and reward (+5 each, combined challenge scored once)" },
