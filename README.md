@@ -36,6 +36,7 @@ all derived, so they can't drift from the points log.
   meant she couldn't play it for herself, so it wasn't an idol she could have saved herself with.
   Carter was voted out in episode 10 holding the idol Rob gave him: no −5, since he never
   scored for it.
+  Cristian was voted out in episode 11 holding an idol he hadn't scored for: likewise no −5.
 - "Beware" advantages count as a disadvantage (−5) if the holder is voted out before activation.
 - Points Log shows only points actually assigned.
 - Jury +10 is awarded up front: when the first juror is voted out (Brady, episode 7), they and

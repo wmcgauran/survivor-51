@@ -4,7 +4,7 @@
 
 window.LEAGUE = {
   season: "Survivor 51",
-  updatedThrough: 10,
+  updatedThrough: 11,
 
   managers: ["Allison", "Will", "Mom", "Dad"],
 
@@ -49,7 +49,7 @@ window.LEAGUE = {
     { name: 'Angelica "Jelly" Loblack', original: "Toka", current: "Tovuto" },
     { name: "Brady Booker",             original: "Toka", current: null },
     { name: "Carter Krull",             original: "Savu", current: null },
-    { name: "Cristian Chavez",          original: "Savu", current: "Tovuto" },
+    { name: "Cristian Chavez",          original: "Savu", current: null },
     { name: 'Danny "Kilby" Kilby',      original: "Toka", current: null },
     { name: "Devin Way",                original: "Toka", current: "Tovuto" },
     { name: "Eric Macksoud",            original: "Savu", current: "Tovuto" },
@@ -81,6 +81,7 @@ window.LEAGUE = {
     { name: "Lewis Kelly",         episode: 9, how: "lost the coin flip", tribe: "Tovuto" },
     { name: "Maggie Nestor",       episode: 10, how: "voted out", tribe: "Tovuto" },
     { name: "Carter Krull",        episode: 10, how: "voted out", tribe: "Tovuto" },
+    { name: "Cristian Chavez",     episode: 11, how: "voted out", tribe: "Tovuto" },
   ],
 
   // Points log: only points actually assigned. Each event gives `pts` to every name in `who`.
@@ -294,6 +295,20 @@ window.LEAGUE = {
           event: "Survived the second vote of week 10, boot order (+1 each) — everyone except Carter Krull",
           who: ['An "Thien An" Nguyen', 'Angelica "Jelly" Loblack', "Cristian Chavez",
                 "Devin Way", "Eric Macksoud", "Mike Pinsky", "Sharonda Cox"] },
+      ],
+    },
+    {
+      n: 11,
+      events: [
+        { label: "Sharonda Cox", who: ["Sharonda Cox"],
+          event: "Obtained an advantage on a journey", pts: 5 },
+        { label: 'Sharonda Cox · Angelica "Jelly" Loblack · Devin Way', pts: 5,
+          who: ["Sharonda Cox", 'Angelica "Jelly" Loblack', "Devin Way"],
+          event: "Won joint individual immunity and reward (+5 each, combined challenge scored once)" },
+        { label: "All 6 remaining castaways", survival: true, pts: 1,
+          event: "Survived week 11, boot order (+1 each) — everyone except Cristian Chavez (voted out holding an idol he never scored for, so no −5)",
+          who: ['An "Thien An" Nguyen', 'Angelica "Jelly" Loblack', "Devin Way",
+                "Eric Macksoud", "Mike Pinsky", "Sharonda Cox"] },
       ],
     },
   ],
