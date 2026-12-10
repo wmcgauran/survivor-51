@@ -4,7 +4,7 @@
 
 window.LEAGUE = {
   season: "Survivor 51",
-  updatedThrough: 11,
+  updatedThrough: 12,
 
   managers: ["Allison", "Will", "Mom", "Dad"],
 
@@ -44,7 +44,7 @@ window.LEAGUE = {
   castaways: [
     { name: "Aaliyah Puglia",           original: "Toka", current: null },
     { name: "Alexis Levine",            original: "Savu", current: null },
-    { name: 'An "Thien An" Nguyen',     original: "Toka", current: "Tovuto" },
+    { name: 'An "Thien An" Nguyen',     original: "Toka", current: null },
     { name: "Ana Sani",                 original: "Savu", current: null },
     { name: 'Angelica "Jelly" Loblack', original: "Toka", current: "Tovuto" },
     { name: "Brady Booker",             original: "Toka", current: null },
@@ -82,6 +82,7 @@ window.LEAGUE = {
     { name: "Maggie Nestor",       episode: 10, how: "voted out", tribe: "Tovuto" },
     { name: "Carter Krull",        episode: 10, how: "voted out", tribe: "Tovuto" },
     { name: "Cristian Chavez",     episode: 11, how: "voted out", tribe: "Tovuto" },
+    { name: 'An "Thien An" Nguyen', episode: 12, how: "voted out", tribe: "Tovuto" },
   ],
 
   // Points log: only points actually assigned. Each event gives `pts` to every name in `who`.
@@ -311,6 +312,22 @@ window.LEAGUE = {
           event: "Survived week 11, boot order (+1 each) — everyone except Cristian Chavez (voted out holding an idol he never scored for, so no −5)",
           who: ['An "Thien An" Nguyen', 'Angelica "Jelly" Loblack', "Devin Way",
                 "Eric Macksoud", "Mike Pinsky", "Sharonda Cox"] },
+      ],
+    },
+    {
+      n: 12,
+      events: [
+        { label: 'Angelica "Jelly" Loblack', who: ['Angelica "Jelly" Loblack'],
+          event: "Won individual reward", pts: 5 },
+        { label: "Mike Pinsky · Sharonda Cox", pts: 2,
+          who: ["Mike Pinsky", "Sharonda Cox"],
+          event: "Shared reward, chosen by Jelly to join her (+2 each)" },
+        { label: "Mike Pinsky", who: ["Mike Pinsky"],
+          event: "Won individual immunity", pts: 5 },
+        { label: "All 5 remaining castaways", survival: true, pts: 1,
+          event: "Survived week 12, boot order (+1 each) — everyone except An \"Thien An\" Nguyen",
+          who: ['Angelica "Jelly" Loblack', "Devin Way", "Eric Macksoud",
+                "Mike Pinsky", "Sharonda Cox"] },
       ],
     },
   ],
