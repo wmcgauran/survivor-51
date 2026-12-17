@@ -42,3 +42,6 @@ all derived, so they can't drift from the points log.
 - Jury +10 is awarded up front: when the first juror is voted out (Brady, episode 7), they and
   everyone still in the game get +10 that week. At the finale, the 1st/2nd/3rd place bonuses are
   each reduced by 10 (so +40 / +15 / +5 on top of the jury points already paid) to offset it.
+- Finale (episode 13): Sharonda won 9–0–0, so Devin and Eric tied as co-runners-up. Both get the
+  full 2nd place bonus (+25 − 10 = +15 each) and nobody gets 3rd. The final five vote and the
+  final four firemaking each pay a survival +1.

@@ -4,7 +4,7 @@
 
 window.LEAGUE = {
   season: "Survivor 51",
-  updatedThrough: 12,
+  updatedThrough: 13,
 
   managers: ["Allison", "Will", "Mom", "Dad"],
 
@@ -46,7 +46,7 @@ window.LEAGUE = {
     { name: "Alexis Levine",            original: "Savu", current: null },
     { name: 'An "Thien An" Nguyen',     original: "Toka", current: null },
     { name: "Ana Sani",                 original: "Savu", current: null },
-    { name: 'Angelica "Jelly" Loblack', original: "Toka", current: "Tovuto" },
+    { name: 'Angelica "Jelly" Loblack', original: "Toka", current: null },
     { name: "Brady Booker",             original: "Toka", current: null },
     { name: "Carter Krull",             original: "Savu", current: null },
     { name: "Cristian Chavez",          original: "Savu", current: null },
@@ -58,7 +58,7 @@ window.LEAGUE = {
     { name: "Lewis Kelly",              original: "Toka", current: null },
     { name: "Linnea Capobianco",        original: "Savu", current: null },
     { name: "Maggie Nestor",            original: "Toka", current: null },
-    { name: "Mike Pinsky",              original: "Toka", current: "Tovuto" },
+    { name: "Mike Pinsky",              original: "Toka", current: null },
     { name: "Ori Jean-Charles",         original: "Savu", current: null },
     { name: "Patt Cannaday",            original: "Toka", current: null },
     { name: "Rob Antonson",             original: "Savu", current: null },
@@ -83,6 +83,8 @@ window.LEAGUE = {
     { name: "Carter Krull",        episode: 10, how: "voted out", tribe: "Tovuto" },
     { name: "Cristian Chavez",     episode: 11, how: "voted out", tribe: "Tovuto" },
     { name: 'An "Thien An" Nguyen', episode: 12, how: "voted out", tribe: "Tovuto" },
+    { name: "Mike Pinsky",         episode: 13, how: "voted out", tribe: "Tovuto" },
+    { name: 'Angelica "Jelly" Loblack', episode: 13, how: "lost the firemaking", tribe: "Tovuto" },
   ],
 
   // Points log: only points actually assigned. Each event gives `pts` to every name in `who`.
@@ -328,6 +330,30 @@ window.LEAGUE = {
           event: "Survived week 12, boot order (+1 each) — everyone except An \"Thien An\" Nguyen",
           who: ['Angelica "Jelly" Loblack', "Devin Way", "Eric Macksoud",
                 "Mike Pinsky", "Sharonda Cox"] },
+      ],
+    },
+    {
+      n: 13, title: "finale",
+      events: [
+        { label: "Sharonda Cox", who: ["Sharonda Cox"], pts: 5,
+          event: "Won individual immunity and reward in the same challenge (+5, combined challenge scored once)" },
+        { label: 'Angelica "Jelly" Loblack', who: ['Angelica "Jelly" Loblack'], pts: 2,
+          event: "Shared reward, chosen by Sharonda to join her" },
+        { label: "All 4 remaining castaways", survival: true, pts: 1, after: "Mike Pinsky",
+          event: "Survived the final five vote, boot order (+1 each) — everyone except Mike Pinsky",
+          who: ['Angelica "Jelly" Loblack', "Devin Way", "Eric Macksoud", "Sharonda Cox"] },
+        { label: "Eric Macksoud", who: ["Eric Macksoud"],
+          event: "Won individual immunity at the final four (took Sharonda with him to the final three)", pts: 5 },
+        { label: "Devin Way", who: ["Devin Way"],
+          event: "Won the final four firemaking showdown against Jelly", pts: 5 },
+        { label: "All 3 remaining castaways", survival: true, pts: 1, after: 'Angelica "Jelly" Loblack',
+          event: 'Survived the final four, boot order (+1 each) — everyone except Angelica "Jelly" Loblack, who lost the firemaking',
+          who: ["Devin Way", "Eric Macksoud", "Sharonda Cox"] },
+        // Placement bonuses are 10 less than the rules table: the jury +10 was prepaid in episode 7.
+        { label: "Devin Way · Eric Macksoud", who: ["Devin Way", "Eric Macksoud"], pts: 15,
+          event: "Co-runners-up, tied for 2nd place with no jury votes each (+15 each: the +25 bonus minus the 10 jury points already paid in episode 7)" },
+        { label: "Sharonda Cox", who: ["Sharonda Cox"], pts: 40,
+          event: "Won Survivor 51 by a unanimous 9–0–0 jury vote (+40: the +50 Sole Survivor bonus minus the 10 jury points already paid in episode 7)" },
       ],
     },
   ],
